@@ -176,6 +176,9 @@ namespace gcm
             auto nodeFailureMeasure = vtkSmartPointer<vtkDoubleArray>::New();
             nodeFailureMeasure->SetName("failureMeasure");
 
+            auto nodeEnergy = vtkSmartPointer<vtkDoubleArray>::New();
+            nodeEnergy->SetName("Energy");
+
             float _norm[3];
 
             dumpMeshSpecificData(_mesh, grid, points);
@@ -218,6 +221,7 @@ namespace gcm
                 contactDestroyed->InsertNextValue(node.isContactDestroyed() ? 1 : 0);
                 nodeDestroyed->InsertNextValue(node.isDestroyed() ? 1 : 0);
                 nodeFailureMeasure->InsertNextValue(node.getDamageMeasure());
+                nodeEnergy->InsertNextValue(node.getEnergy());
             }
 
            vtkFieldData* fd;
@@ -257,6 +261,7 @@ namespace gcm
            fd->AddArray(contactDestroyed);
            fd->AddArray(nodeDestroyed);
            fd->AddArray(nodeFailureMeasure);
+           fd->AddArray(nodeEnergy);
 
            // Write file
            auto writer = vtkSmartPointer<GridWriterType>::New();
